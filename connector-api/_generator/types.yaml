@@ -2910,3 +2910,7 @@ types:
   reservationpriceadditionalexpense:
     file: reservations.md
     anchor: reservation-price-additional-expense
+  opaquecursorlimitation:
+    file: ../guidelines/pagination.md
+    anchor: limitation
+    titleOverride: Limitation
