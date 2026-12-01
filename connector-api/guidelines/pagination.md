@@ -32,13 +32,23 @@ Pagination is a feature introduced into the API to manage requests for large amo
 | `Cursor` | string | optional | Sets where the next page starts. Use the `Cursor` value from the previous response without changes. If not specified, the first page is returned. |
 | `Count` | number | required | Count of items to be returned, minimum 1, maximum 1000. |
 
-> **Cursor is opaque:**
-> The format of `Cursor` and the order of the items depend on the operation and can change without notice. Do not parse, create, compare or store `Cursor` values for later use. Use a `Cursor` value only in the next request of the same pagination, with the same filters.
+{% hint style="warning" %}
 
-> **Limitation example:**
-> A request with `Cursor` set to null and `Count` set to 10 returns the first page of up to 10 items, and a `Cursor` value in the response.
-> A subsequent request with that `Cursor` value, the same filters and `Count` set to 10 returns the next page of up to 10 items.
-> Repeat this process until you have all the data that you need.
+##### Cursor is opaque
+
+The format of `Cursor` and the order of the items depend on the operation and can change without notice. Do not parse, create, compare or store `Cursor` values for later use. Use a `Cursor` value only in the next request of the same pagination, with the same filters.
+
+{% endhint %}
+
+{% hint style="info" %}
+
+##### Limitation example
+
+A request with `Cursor` set to null and `Count` set to 10 returns the first page of up to 10 items, and a `Cursor` value in the response.
+A subsequent request with that `Cursor` value, the same filters and `Count` set to 10 returns the next page of up to 10 items.
+Repeat this process until you have all the data that you need.
+
+{% endhint %}
 
 ### Response
 
@@ -58,8 +68,13 @@ Pagination is a feature introduced into the API to manage requests for large amo
 | `Data` | ... | required | Placeholder for response data (details will vary). |
 | `Cursor` | string | optional | Pagination cursor. Use it in [Limitation](#limitation) in a subsequent request to fetch the next page. If [Limitation](#limitation) is specified in the request message, then `Cursor` will always be included in the response message; this is true even when using Extents set to false so that no actual data is returned, e.g. in case of [Get all customers](../operations/customers.md#get-all-customers) with all Extent properties set to "false".|
 
-> **Cursor null:**
-> Cursor is shown as _optional_ even though the field is always present in the response. This is because if there is no data to return then the value of Cursor is null.
+{% hint style="info" %}
+
+#### Cursor null
+
+Cursor is shown as _optional_ even though the field is always present in the response. This is because if there is no data to return then the value of Cursor is null.
+
+{% endhint %}
 
 ### How to request pages
 
