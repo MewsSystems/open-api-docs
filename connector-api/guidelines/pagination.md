@@ -29,7 +29,7 @@ Pagination is a feature introduced into the API to manage requests for large amo
 
 | Property | Type | Contract | Description |
 | :-- | :-- | :-- | :-- |
-| `Cursor` | string | optional | Opaque pagination cursor that sets where the next page starts. Use the `Cursor` value from the previous response without changes. If not specified, the first page is returned. |
+| `Cursor` | string | optional | Sets where the next page starts. Use the `Cursor` value from the previous response without changes. If not specified, the first page is returned. |
 | `Count` | number | required | Count of items to be returned, minimum 1, maximum 1000. |
 
 > **Cursor is opaque:**
@@ -56,7 +56,7 @@ Pagination is a feature introduced into the API to manage requests for large amo
 | Property | Type | Contract | Description |
 | :-- | :-- | :-- | :-- |
 | `Data` | ... | required | Placeholder for response data (details will vary). |
-| `Cursor` | string | optional | Opaque pagination cursor. Use it in [Limitation](#limitation) in a subsequent request to fetch the next page. If [Limitation](#limitation) is specified in the request message, then `Cursor` will always be included in the response message; this is true even when using Extents set to false so that no actual data is returned, e.g. in case of [Get all customers](../operations/customers.md#get-all-customers) with all Extent properties set to "false".|
+| `Cursor` | string | optional | Pagination cursor. Use it in [Limitation](#limitation) in a subsequent request to fetch the next page. If [Limitation](#limitation) is specified in the request message, then `Cursor` will always be included in the response message; this is true even when using Extents set to false so that no actual data is returned, e.g. in case of [Get all customers](../operations/customers.md#get-all-customers) with all Extent properties set to "false".|
 
 > **Cursor null:**
 > Cursor is shown as _optional_ even though the field is always present in the response. This is because if there is no data to return then the value of Cursor is null.

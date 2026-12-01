@@ -6,10 +6,10 @@
 ## Opaque cursor in source assignments
 
 - [Get all source assignments (ver 2024-09-20)](../operations/sourceassignments.md#get-all-source-assignments-ver-2024-09-20) (restricted operation):
-  - **Breaking:** `Cursor` in the response changes from a unique identifier to an opaque string. The operation returns the new format from 3 December 2026 in the [demo environments](../guidelines/environments.md#demo-environments) and from 10 December 2026 in the [production environment](../guidelines/environments.md#production-environment). Use the `Cursor` value from the previous response without changes. Do not parse or create it.
-  - **Breaking:** The operation accepts a `Cursor` in the previous format until 5 January 2027. After that date, a `Cursor` in the previous format returns [400 Bad Request](../guidelines/responses.md#400-bad-request). Start the pagination again without a `Cursor`.
-- [Pagination](../guidelines/pagination.md):
-  - Described `Cursor` as opaque. Its format and the order of items depend on the operation. Documentation-only, no change to API.
+  - **Breaking:** `Cursor` in the response changes from a unique identifier to an opaque string. The operation returns the new format from 3 December 2026 in the [demo environment](../guidelines/environments.md#demo-environments) and from 10 December 2026 in the [production environment](../guidelines/environments.md#production-environment). Use the `Cursor` value from the previous response without changes. Do not parse or create it.
+  - The operation accepts a `Cursor` in the previous format until 5 January 2027. After that date, a `Cursor` in the previous format returns [400 Bad Request](../guidelines/responses.md#400-bad-request). Start the pagination again without a `Cursor`.
+- [Pagination guidelines](../guidelines/pagination.md):
+  - Updated the definition of `Cursor`. Its format and the order of items depend on the operation. Documentation-only, no change to API.
 
 {% endupdate %}
 {% update date="2026-11-19" %}
