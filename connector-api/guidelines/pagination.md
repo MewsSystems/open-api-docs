@@ -29,13 +29,16 @@ Pagination is a feature introduced into the API to manage requests for large amo
 
 | Property | Type | Contract | Description |
 | :-- | :-- | :-- | :-- |
-| `Cursor` | string | optional | Unique identifier of the item one newer in time order than the items to be returned. If Cursor is not specified, i.e. null, then the latest or most recent items will be returned. Note that the response message will include the identifier of the oldest item in the response, which can then be used in subsequent calls - see _Limitation example_ below. |
+| `Cursor` | string | optional | Opaque pagination cursor that sets where the next page starts. Use the `Cursor` value from the previous response without changes. If not specified, the first page is returned. |
 | `Count` | number | required | Count of items to be returned, minimum 1, maximum 1000. |
 
+> **Cursor is opaque:**
+> The format of `Cursor` and the order of the items depend on the operation and can change without notice. Do not parse, create, compare or store `Cursor` values for later use. Use a `Cursor` value only in the next request of the same pagination, with the same filters.
+
 > **Limitation example:**
-> A request with Cursor set to null and Count set to 10 will return the latest or most recent 10 items, and the value of Cursor in the response will reference the oldest of those 10 items returned.
-> Let's say the value of Cursor returned is "12345", then if a subsequent request is made with Cursor set to "12345" and Count set to 10, then the next oldest 10 items will be returned.
-> This process can be repeated as required to fetch historical data.
+> A request with `Cursor` set to null and `Count` set to 10 returns the first page of up to 10 items, and a `Cursor` value in the response.
+> A subsequent request with that `Cursor` value, the same filters and `Count` set to 10 returns the next page of up to 10 items.
+> Repeat this process until you have all the data that you need.
 
 ### Response
 
@@ -53,11 +56,10 @@ Pagination is a feature introduced into the API to manage requests for large amo
 | Property | Type | Contract | Description |
 | :-- | :-- | :-- | :-- |
 | `Data` | ... | required | Placeholder for response data (details will vary). |
-| `Cursor` | string | optional | Unique identifier of the last and hence oldest datum returned. This can be used in [Limitation](#limitation) in a subsequent request to fetch the next batch of older data. If [Limitation](#limitation) is specified in the request message, then `Cursor` will always be included in the response message; this is true even when using Extents set to false so that no actual data is returned, e.g. in case of [Get all customers](../operations/customers.md#get-all-customers) with all Extent properties set to "false".|
+| `Cursor` | string | optional | Opaque pagination cursor. Use it in [Limitation](#limitation) in a subsequent request to fetch the next page. If [Limitation](#limitation) is specified in the request message, then `Cursor` will always be included in the response message; this is true even when using Extents set to false so that no actual data is returned, e.g. in case of [Get all customers](../operations/customers.md#get-all-customers) with all Extent properties set to "false".|
 
 > **Cursor null:**
 > Cursor is shown as _optional_ even though the field is always present in the response. This is because if there is no data to return then the value of Cursor is null.
-> Cursor identifies the last datum returned, therefore it will only ever be null if there is no data returned.
 
 ### How to request pages
 
