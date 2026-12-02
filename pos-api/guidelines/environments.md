@@ -42,7 +42,7 @@ You can log into the Mews POS application using the following credentials:
 
 Download the latest Android build of the Mews POS app from the following link. The Android app is useful for end-to-end testing of POS device workflows and integration scenarios.
 
-* **Android** - [`Download APK`](https://mews-pos-builds.s3.eu-west-1.amazonaws.com/release/demo/mews-pos-demo.apk)
+* **Android** - [`Download APK`](https://actionbuildsdevstgwca9h.blob.core.windows.net/android/release/4.4.19/agentcash-googleStore-register-demo-release.apk)
 
 ### Mews Operations (PMS)
 
