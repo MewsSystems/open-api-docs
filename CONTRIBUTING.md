@@ -111,7 +111,14 @@ When appropriate, use [GitBook-specific blocks](https://gitbook.com/docs/creatin
 
 ### Changelog entries
 
-Use [GitBook Updates blocks](https://gitbook.com/docs/creating-content/blocks/updates) as the standard format for changelog entries. This applies to [connector-api/changelog/README.md](connector-api/changelog/README.md) for new entries going forward.
+Use [GitBook Updates blocks](https://gitbook.com/docs/creating-content/blocks/updates) as the standard format for changelog entries. This applies to new entries in both changelogs:
+
+- Connector API: [connector-api/changelog/README.md](connector-api/changelog/README.md)
+- Channel Manager API: [channel-manager-api/changelog/README.md](channel-manager-api/changelog/README.md)
+
+GitBook publishes each changelog page as an RSS feed at `<page URL>/rss.xml`. Entries from previous years are in yearly archive files (for example, `changelog2025.md`) in plain `## <date>` format. When a new year starts, move the previous year's entries to a new archive file and add it to the `SUMMARY.md` of the API.
+
+The examples below use Connector API operations. In the Channel Manager API changelog, prefix operation names with the side that implements them, for example `[CHM: Process group](../channel-manager-operations/reservations.md#process-group)` or `[Mews: Process group](../mews-operations/reservations.md#process-group)`.
 
 #### Updates block structure
 
