@@ -260,6 +260,16 @@ Returns the enterprise configuration. For single-enterprise Access Tokens, this 
 * `EmailClosedBillsAfterCheckout` - Send system closed bills automatically after checkout
 * …
 
+#### Dependent rate calculation
+
+{% hint style="info" icon="circle-ellipsis" %}
+**Note** the list of values is not exhaustive. The API may return additional values that are not listed here.
+{% endhint %}
+
+* `TotalStayPrice` - The dependent rate adjustment applies to the total price of the reservation, including all guests.
+* `StandardOccupancyOnly` - The dependent rate adjustment applies to the standard occupancy price only, and extra guests are priced with the occupancy adjustments of the base rate.
+* …
+
 #### Payment card storage
 
 | Property | Type | Contract | Description |

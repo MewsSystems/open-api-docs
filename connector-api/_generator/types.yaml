@@ -2914,3 +2914,6 @@ types:
     file: ../guidelines/pagination.md
     anchor: limitation
     titleOverride: Limitation
+  dependentratecalculationenum:
+    file: configuration.md
+    anchor: dependent-rate-calculation
