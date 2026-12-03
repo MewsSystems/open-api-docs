@@ -116,7 +116,7 @@ Use [GitBook Updates blocks](https://gitbook.com/docs/creating-content/blocks/up
 - **Mews Connector API**: [connector-api/changelog/README.md](connector-api/changelog/README.md)
 - **Mews Channel Manager API**: [channel-manager-api/changelog/README.md](channel-manager-api/changelog/README.md)
 
-GitBook publishes each of these changelog pages as an RSS feed at `<page URL>/rss.xml`. Entries from previous years are in yearly archive files (for example, `changelog2025.md`) with headings such as `## 13th December 2025`. When a new year starts, move the previous year's entries to a new archive file and add it to the `SUMMARY.md` of the API.
+GitBook publishes each of these changelog pages as an RSS feed at `<page URL>/rss.xml`. Keep all entries from 2026 onwards in the Updates block, so RSS readers do not miss any. Entries from 2025 and earlier are in yearly archive files (for example, `changelog2025.md`) with headings such as `## 13th December 2025`.
 
 The examples below use **Mews Connector API** operations. In the **Mews Channel Manager API** changelog, prefix each operation name with the side that implements it: `CHM:` for the channel manager or `Mews:` for Mews. For example, `[CHM: Process group](../channel-manager-operations/reservations.md#process-group)` or `[Mews: Process group](../mews-operations/reservations.md#process-group)`.
 
