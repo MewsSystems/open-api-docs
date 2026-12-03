@@ -5,7 +5,8 @@
 
 ## Required program code in loyalty info
 
-- [Mews: Process group](../mews-operations/reservations.md#process-group) and [Mews: Process availability block](../mews-operations/availabilityBlock.md#process-availability-block):
+- [Mews: Process group](../mews-operations/reservations.md#process-group):
+- [Mews: Process availability block](../mews-operations/availabilityBlock.md#process-availability-block):
   - Corrected `programCode` in the [Loyalty Info](../mews-operations/reservations.md#loyalty-info) object to be required. Mews ignores the whole `loyaltyInfo` object without it. Documentation-only, no change to API.
 
 {% endupdate %}
@@ -15,7 +16,8 @@
 
 - [Mews: Process group](../mews-operations/reservations.md#process-group):
   - Corrected `customer` and `currencyCode` to be optional only when the whole group is canceled with an empty `reservations` collection. Documentation-only, no change to API.
-- [Mews: Process group](../mews-operations/reservations.md#process-group) and [CHM: Process group](../channel-manager-operations/reservations.md#process-group):
+- [Mews: Process group](../mews-operations/reservations.md#process-group):
+- [CHM: Process group](../channel-manager-operations/reservations.md#process-group):
   - Corrected `spaceTypeCode`, `ratePlanCode`, `from` and `to` in the [Reservation](../mews-operations/reservations.md#reservation) object to be required for canceled reservations too. Documentation-only, no change to API.
 
 {% endupdate %}
