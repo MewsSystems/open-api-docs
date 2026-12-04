@@ -1,2 +1,4 @@
 * @MewsSystems/tech-be-connectivity-contract-owners
 /pos-api/ @MewsSystems/tech-be-connectivity-contract-owners @MewsSystems/tech-pos-openapi
+/channel-manager-api/ @MewsSystems/tech-be-connectivity-contract-owners @MewsSystems/rnd-boh-distribution @moxly
+/booking-engine/ @MewsSystems/tech-be-connectivity-contract-owners @MewsSystems/rnd-boh-distribution @moxly
