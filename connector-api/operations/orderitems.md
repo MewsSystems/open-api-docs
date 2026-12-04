@@ -282,6 +282,7 @@ Returns all order items. At least one of the `OrderItemIds`, `ServiceOrderIds`, 
 | `Type` | [Order item type](orderitems.md#order-item-type) | required | Order item type, e.g. whether product order or space order. |
 | `Options` | [Order item options](orderitems.md#order-item-options) | required | Options of the order item. |
 | `Data` | [Order item data](orderitems.md#order-item-data) | optional | Additional order item data. |
+| `SplitOrderItemId` | string | optional | Unique identifier of the [Order item](orderitems.md#order-item) that was split into this order item. `null` if this order item is not a split portion. The original order item is canceled. Use its `UnitCount` as the quantity, because the `UnitCount` values of the portions do not always add up to it. |
 | `TaxExemptionReason` | [Tax exemption reason type](orderitems.md#tax-exemption-reason-type) | optional | Specifies the reason an order item is exempt from tax. |
 | `TaxExemptionLegalReference` | string | optional | Legal reference that states why this order item is exempt from tax. |
 
