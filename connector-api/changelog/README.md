@@ -6,9 +6,8 @@
 ## Products included in the rate price
 
 - [Get all rules](../operations/rules.md#get-all-rules):
-  - Extended [Rule action product data](../operations/rules.md#rule-action-product-data) object with `IsIncludedInRatePrice` property.
 - [Get all order items](../operations/orderitems.md#get-all-order-items):
-  - Extended [Order item options](../operations/orderitems.md#order-item-options) object with `IncludedInRatePrice` property.
+  - Extended [Rule action product data](../operations/rules.md#rule-action-product-data) and [Order item options](../operations/orderitems.md#order-item-options) response objects with `IsIncludedInRatePrice` and `IncludedInRatePrice` properties respectively.
 
 {% endupdate %}
 
