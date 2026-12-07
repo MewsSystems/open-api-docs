@@ -1,6 +1,14 @@
 # Changelog
 
 {% updates format="full" %}
+{% update date="2026-12-07" %}
+
+## Availability block revenue
+
+- [Get availability block revenue](../operations/availabilityblocks.md#get-availability-block-revenue) (restricted operation):
+  - New operation to get the net forecasted, actualised and released revenue of availability blocks (beta).
+
+{% endupdate %}
 {% update date="2026-12-02" %}
 
 ## Opaque cursor in source assignments
