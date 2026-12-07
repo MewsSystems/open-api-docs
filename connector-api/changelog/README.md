@@ -1,6 +1,17 @@
 # Changelog
 
 {% updates format="full" %}
+{% update date="2026-12-07" %}
+
+## Products included in the rate price
+
+- [Get all rules](../operations/rules.md#get-all-rules):
+  - Extended [Rule action product data](../operations/rules.md#rule-action-product-data) object with `IsIncludedInRatePrice` property.
+- [Get all order items](../operations/orderitems.md#get-all-order-items):
+  - Extended [Order item options](../operations/orderitems.md#order-item-options) object with `IncludedInRatePrice` property.
+
+{% endupdate %}
+
 {% update date="2026-12-02" %}
 
 ## Opaque cursor in source assignments

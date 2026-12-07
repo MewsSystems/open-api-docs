@@ -195,6 +195,7 @@ Note this operation uses [Pagination](../guidelines/pagination.md) and supports 
 | :-- | :-- | :-- | :-- |
 | `ActionType` | [Product action type](rules.md#product-action-type) | required | Action of rule. |
 | `ProductId` | string | required | Unique identifier of product. |
+| `IsIncludedInRatePrice` | boolean | required | Whether the price of the product is part of the price of the rate, so the product is not charged on top of it. `false` when the action is not marked as included in the rate price, or when the property charges the product on top. |
 
 #### Product action type
 
