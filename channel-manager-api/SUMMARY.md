@@ -27,6 +27,8 @@
   * [Certification tests](your-journey/certification-tests.md)
 * [Deprecations](deprecations/README.md)
 * [Changelog](changelog/README.md)
+  * [Changelog 2025](changelog/changelog2025.md)
+  * [Changelog 2024](changelog/changelog2024.md)
   * [Changelog 2023](changelog/changelog2023.md)
   * [Changelog 2022](changelog/changelog2022.md)
   * [Changelog 2021](changelog/changelog2021.md)
