@@ -1,11 +1,11 @@
-// Tests for detect-changed-connector-api-files.mjs. No dependencies and no runner config:
+// Tests for detect-changed-api-files.mjs. No dependencies and no runner config:
 //
-//   node --test .claude/skills/connector-api-changelog-entry/scripts/detect-changed-connector-api-files.test.mjs
+//   node --test .claude/skills/api-changelog-entry/scripts/detect-changed-api-files.test.mjs
 //
 // Every case here corresponds to a bug that reached review at least once, so treat a failure as a
 // regression rather than a style disagreement. Each test builds a throwaway git repository shaped
-// like this one — connector-api/operations, connector-api/_generator, and a .github/ directory to
-// escape into — and runs the script inside it.
+// like this one — connector-api/operations, connector-api/_generator, channel-manager-api, and a
+// .github/ directory to escape into — and runs the script inside it.
 //
 // The script is always invoked through execFileSync, whose stdout is a pipe. That is deliberate:
 // stdout is asynchronous on a pipe but synchronous to a file, and an earlier revision truncated at
@@ -19,7 +19,7 @@ import { dirname, join } from 'node:path';
 import { after, test } from 'node:test';
 import { fileURLToPath } from 'node:url';
 
-const SCRIPT = join(dirname(fileURLToPath(import.meta.url)), 'detect-changed-connector-api-files.mjs');
+const SCRIPT = join(dirname(fileURLToPath(import.meta.url)), 'detect-changed-api-files.mjs');
 const MAX_BUFFER = 512 * 1024 * 1024;
 const repos = [];
 
@@ -49,18 +49,22 @@ function makeRepo() {
   git(dir, ['config', 'commit.gpgsign', 'false']);
   mkdirSync(join(dir, 'connector-api/operations'), { recursive: true });
   mkdirSync(join(dir, 'connector-api/_generator'), { recursive: true });
+  mkdirSync(join(dir, 'channel-manager-api/channel-manager-operations'), { recursive: true });
   mkdirSync(join(dir, '.github/workflows'), { recursive: true });
   write(dir, 'connector-api/operations/reservations.md', 'original\n');
   write(dir, 'connector-api/operations/bills.md', 'original\n');
   write(dir, 'connector-api/_generator/types.yaml', 'original\n');
+  write(dir, 'channel-manager-api/channel-manager-operations/reservations.md', 'original\n');
   write(dir, '.github/workflows/ci.yml', 'original\n');
   git(dir, ['add', '-A']);
   git(dir, ['commit', '-qm', 'base']);
   return dir;
 }
 
-function run(cwd, args = []) {
-  const stdout = execFileSync(process.execPath, [SCRIPT, ...args], {
+// Every call selects an API folder. Pass api = null to omit --api.
+function run(cwd, args = [], api = 'connector-api') {
+  const apiArgs = api === null ? [] : ['--api', api];
+  const stdout = execFileSync(process.execPath, [SCRIPT, ...apiArgs, ...args], {
     cwd,
     encoding: 'utf8',
     maxBuffer: MAX_BUFFER,
@@ -68,9 +72,9 @@ function run(cwd, args = []) {
   return stdout;
 }
 
-function runExpectingFailure(cwd, args) {
+function runExpectingFailure(cwd, args, api = 'connector-api') {
   try {
-    const stdout = run(cwd, args);
+    const stdout = run(cwd, args, api);
     assert.fail(`expected a non-zero exit, got:\n${stdout}`);
   } catch (error) {
     assert.equal(error.status, 1, `expected exit 1, got ${error.status}: ${error.stderr ?? error.message}`);
@@ -89,6 +93,16 @@ test('--no-diff lists changed connector-api files and nothing else', () => {
   write(dir, '.github/workflows/ci.yml', 'changed\n');
 
   assert.deepEqual(lines(run(dir, ['--no-diff'])), ['connector-api/operations/reservations.md']);
+});
+
+test('--api channel-manager-api lists changed channel-manager-api files and nothing else', () => {
+  const dir = makeRepo();
+  write(dir, 'channel-manager-api/channel-manager-operations/reservations.md', 'changed\n');
+  write(dir, 'connector-api/operations/reservations.md', 'changed\n');
+
+  assert.deepEqual(lines(run(dir, ['--no-diff'], 'channel-manager-api')), [
+    'channel-manager-api/channel-manager-operations/reservations.md',
+  ]);
 });
 
 test('untracked pages are invisible until staged', () => {
@@ -222,13 +236,30 @@ test('a full diff is not truncated when read through a pipe', () => {
   const referencePath = join(dir, 'reference.diff');
   const fd = openSync(referencePath, 'w');
   try {
-    execFileSync(process.execPath, [SCRIPT], { cwd: dir, stdio: ['ignore', fd, 'pipe'] });
+    execFileSync(process.execPath, [SCRIPT, '--api', 'connector-api'], { cwd: dir, stdio: ['ignore', fd, 'pipe'] });
   } finally {
     closeSync(fd);
   }
 
   assert.equal(piped, readFileSync(referencePath, 'utf8'));
   assert.match(piped.trimEnd().split('\n').at(-1), /line 2999 CHANGED$/);
+});
+
+test('--path under channel-manager-api cannot reach connector-api', () => {
+  const dir = makeRepo();
+  write(dir, 'connector-api/operations/reservations.md', 'changed\n');
+
+  const stderr = runExpectingFailure(dir, ['--path', 'connector-api/operations', '--no-diff'], 'channel-manager-api');
+  assert.match(stderr, /must be under channel-manager-api\//);
+});
+
+test('a missing or unknown --api is rejected', () => {
+  const dir = makeRepo();
+
+  assert.match(runExpectingFailure(dir, ['--no-diff'], null), /--api is required/);
+  assert.match(runExpectingFailure(dir, ['--api'], null), /--api requires a value/);
+  // Any other folder, .github included, is outside the fixed list.
+  assert.match(runExpectingFailure(dir, ['--no-diff'], '.github'), /--api must be connector-api or channel-manager-api: \.github/);
 });
 
 test('a missing --path value, unknown options and a second base ref are all rejected', () => {
@@ -246,5 +277,5 @@ test('an unknown base ref is reported rather than silently returning nothing', (
 
 test('--help prints usage and exits zero', () => {
   const dir = makeRepo();
-  assert.match(run(dir, ['--help']), /^Usage: node detect-changed-connector-api-files\.mjs/);
+  assert.match(run(dir, ['--help']), /^Usage: node detect-changed-api-files\.mjs/);
 });
