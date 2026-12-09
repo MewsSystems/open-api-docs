@@ -327,7 +327,7 @@ Options of the order item.
 | Property | Type | Contract | Description |
 | :-- | :-- | :-- | :-- |
 | `CanceledWithReservation` | boolean | required | Order item was canceled with reservation cancellation. |
-| `IncludedInRatePrice` | boolean | required | Order item was added by a rule action marked as included in the rate price, so its price is part of the price of the rate. |
+| `IncludedInRatePrice` | boolean | required | Order item was booked as included in the rate price by a rule action, so its price is part of the price of the rate. |
 
 #### Order item data
 Additional order item data.
