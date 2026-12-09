@@ -96,6 +96,7 @@
   * [Preauthorizations](operations/preauthorizations.md)
   * [Product categories](operations/productcategories.md)
   * [Product service orders](operations/productserviceorders.md)
+  * [Proformas](operations/proformas.md)
   * [Products](operations/products.md)
   * [Rates](operations/rates.md)
   * [Rate groups](operations/rategroups.md)

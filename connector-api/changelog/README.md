@@ -1,6 +1,14 @@
 # Changelog
 
 {% updates format="full" %}
+{% update date="2026-12-09" %}
+
+## Proformas
+
+- [Get all proformas](../operations/proformas.md#get-all-proformas) (restricted operation):
+  - New operation to retrieve proformas issued for bills before they are closed.
+
+{% endupdate %}
 {% update date="2026-12-02" %}
 
 ## Opaque cursor in source assignments
