@@ -1,4 +1,4 @@
-// Print changes to connector-api/ between the current state and a base ref.
+// Print changes to one API folder (connector-api/ or channel-manager-api/) between the current state and a base ref.
 //
 // Run as `node <this file>`. There is deliberately no shebang and no executable bit: one invocation
 // form means callers that allowlist a literal command need to grant exactly one string.
@@ -16,21 +16,22 @@
 import { execFileSync } from 'node:child_process';
 import { isAbsolute, relative, resolve, sep } from 'node:path';
 
-const USAGE = `Usage: node detect-changed-connector-api-files.mjs [OPTIONS] [base-ref]
+const USAGE = `Usage: node detect-changed-api-files.mjs --api API [OPTIONS] [base-ref]
 
-Print changes to connector-api/ between the current state and a base ref.
+Print changes to one API folder between the current state and a base ref.
 
 Options:
+  --api API     API folder to diff, required: connector-api or channel-manager-api
   --no-diff     Print changed file paths only instead of a full diff
-  --path PATH   Limit output to PATH (repeatable, must be under connector-api/)
+  --path PATH   Limit output to PATH (repeatable, must be under the API folder)
   --help        Show this help message and exit
 
 Arguments:
   base-ref    Git ref to diff against (default: origin/main or main)
 
 Output:
-  By default, prints a unified diff of all changed connector-api/ files,
-  excluding connector-api/_generator/. With --no-diff, prints one file path
+  By default, prints a unified diff of all changed files in the API folder,
+  excluding its _generator/ folder. With --no-diff, prints one file path
   per line.
 
   A full regeneration diff can exceed the output limit of the tool reading it,
@@ -42,12 +43,12 @@ Priority:
   1) Staged and unstaged local changes
   2) If none, branch diff against base-ref (triple-dot: base-ref...HEAD)
 
-  This choice is made across all of connector-api/, not per --path, so narrowing
+  This choice is made across the whole API folder, not per --path, so narrowing
   changes what is printed without changing what it is compared against.
 `;
 
-const SCOPE = 'connector-api';
-const EXCLUDE = `:(exclude)${SCOPE}/_generator/`;
+// A fixed list, not any folder name: --api decides what the script may read, like --path.
+const APIS = ['connector-api', 'channel-manager-api'];
 
 function fail(message) {
   process.stderr.write(`${message}\n`);
@@ -71,8 +72,6 @@ function refExists(ref) {
 
 const repoRoot = git(['rev-parse', '--show-toplevel']).trim();
 process.chdir(repoRoot);
-const scopeRoot = resolve(repoRoot, SCOPE);
-
 // Resolve before comparing, so '..', absolute paths, and redundant separators are all normalized
 // the way git itself would normalize them. Returns a repo-relative pathspec, always inside SCOPE.
 function toScopedPathspec(value) {
@@ -83,9 +82,10 @@ function toScopedPathspec(value) {
   return rel === '' ? `${SCOPE}/` : `${SCOPE}/${rel.split(sep).join('/')}`;
 }
 
+let api = '';
 let noDiff = false;
 let baseRef = '';
-const requestedPaths = [];
+const pathValues = [];
 
 const argv = process.argv.slice(2);
 for (let i = 0; i < argv.length; i += 1) {
@@ -93,14 +93,20 @@ for (let i = 0; i < argv.length; i += 1) {
   if (arg === '--help') {
     process.stdout.write(USAGE);
     process.exit(0);
+  } else if (arg === '--api') {
+    if (i + 1 >= argv.length) fail('--api requires a value');
+    i += 1;
+    api = argv[i];
+  } else if (arg.startsWith('--api=')) {
+    api = arg.slice('--api='.length);
   } else if (arg === '--no-diff') {
     noDiff = true;
   } else if (arg === '--path') {
     if (i + 1 >= argv.length) fail('--path requires a value');
     i += 1;
-    requestedPaths.push(toScopedPathspec(argv[i]));
+    pathValues.push(argv[i]);
   } else if (arg.startsWith('--path=')) {
-    requestedPaths.push(toScopedPathspec(arg.slice('--path='.length)));
+    pathValues.push(arg.slice('--path='.length));
   } else if (arg.startsWith('-')) {
     fail(`Unknown option: ${arg}\n${USAGE}`);
   } else if (baseRef !== '') {
@@ -109,6 +115,15 @@ for (let i = 0; i < argv.length; i += 1) {
     baseRef = arg;
   }
 }
+
+if (api === '') fail(`--api is required: ${APIS.join(' or ')}\n${USAGE}`);
+if (!APIS.includes(api)) fail(`--api must be ${APIS.join(' or ')}: ${api}`);
+
+const SCOPE = api;
+const EXCLUDE = `:(exclude)${SCOPE}/_generator/`;
+const scopeRoot = resolve(repoRoot, SCOPE);
+// Resolve --path values only now, because the scope depends on --api.
+const requestedPaths = pathValues.map(toScopedPathspec);
 
 if (baseRef === '') {
   baseRef = refExists('origin/main') ? 'origin/main' : 'main';
@@ -123,7 +138,7 @@ function printFiles(outputs) {
   if (files.length > 0) process.stdout.write(`${files.join('\n')}\n`);
 }
 
-// Decide local-versus-branch across the whole of connector-api/, before any --path narrowing.
+// Decide local-versus-branch across the whole API folder, before any --path narrowing.
 // Deciding it per request would let successive --path calls answer from different comparison bases:
 // a path with no working-tree change would fall through to the branch diff while another path still
 // had local changes, so the documented "--no-diff, then --path per file" flow could mix the two.
@@ -147,7 +162,7 @@ if (hasLocalChanges) {
     process.stdout.write(git(['diff', '--', ...pathspec]));
   }
 } else {
-  // No local changes anywhere in connector-api/, so compare the branch against the base ref.
+  // No local changes anywhere in the API folder, so compare the branch against the base ref.
   if (!refExists(baseRef)) fail(`Base ref not found: ${baseRef}`);
 
   if (noDiff) {
