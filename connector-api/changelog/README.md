@@ -1,6 +1,17 @@
 # Changelog
 
 {% updates format="full" %}
+{% update date="2026-12-07" %}
+
+## Products included in the rate price
+
+- [Get all rules](../operations/rules.md#get-all-rules):
+- [Get all order items](../operations/orderitems.md#get-all-order-items):
+  - Extended [Rule action product data](../operations/rules.md#rule-action-product-data) and [Order item options](../operations/orderitems.md#order-item-options) response objects with `IsIncludedInRatePrice` and `IncludedInRatePrice` properties respectively.
+  - The `IncludedInRatePrice` property is also included in exports of the `OrderItem` [Exported entity type](../operations/exports.md#exported-entity-type).
+
+{% endupdate %}
+
 {% update date="2026-12-02" %}
 
 ## Opaque cursor in source assignments

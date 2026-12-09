@@ -195,6 +195,7 @@ Note this operation uses [Pagination](../guidelines/pagination.md) and supports 
 | :-- | :-- | :-- | :-- |
 | `ActionType` | [Product action type](rules.md#product-action-type) | required | Action of rule. |
 | `ProductId` | string | required | Unique identifier of product. |
+| `IsIncludedInRatePrice` | boolean | required | Whether the rate price of new bookings that this rule action applies to includes the product, so the product is not charged on top of it. The value uses the current settings of the enterprise and the product. It can change while the `UpdatedUtc` of the `Rule` stays the same, for example when the rule action or the product is edited. |
 
 #### Product action type
 
