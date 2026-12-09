@@ -1,7 +1,7 @@
 # Changelog
 
 {% updates format="full" %}
-{% update date="2026-12-07" %}
+{% update date="2026-12-09" %}
 
 ## Availability block revenue
 
