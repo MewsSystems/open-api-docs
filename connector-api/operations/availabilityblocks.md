@@ -256,6 +256,112 @@ Returns all availability blocks filtered by services, unique identifiers and oth
 * `RollingRelease` - Each availability adjustment is released at a fixed offset from its start.
 * `None` - The availability block is not automatically released.
 
+## Get availability block revenue
+
+> ### Restricted!
+> This operation is currently in beta-test and as such it is subject to change.
+
+Returns the forecasted, actualised and released revenue of the specified `Availability blocks`, each split into accommodation, additional `Products` and their total. All amounts are net of taxes, each in the default currency of the `Enterprise` its `Availability block` belongs to, so a Portfolio Access Token spanning several enterprises can return several currencies in one response. An `AvailabilityBlockId` that does not exist or is not accessible with the token is skipped rather than failing the request. The availability block financial metrics feature must be enabled for every `Enterprise` whose blocks are returned – if any of them has it disabled, the request fails and the error names the offending `Availability blocks`. Note this operation supports [Portfolio Access Tokens](../concepts/multi-property.md).
+
+### Request
+
+`[PlatformAddress]/api/connector/v1/availabilityBlocks/getRevenue`
+
+```javascript
+{
+  "ClientToken": "E0D439EE522F44368DC78E1BFB03710C-D24FB11DBE31D4621C4817E028D9E1D",
+  "AccessToken": "C66EF7B239D24632943D115EDE9CB810-EA00F8FD8294692C940F6B5A8F9453D",
+  "Client": "Sample Client 1.0.0",
+  "AvailabilityBlockIds": [
+    "5ee074b1-6c86-48e8-915f-c7aa4702086f"
+  ]
+}
+```
+
+| Property | Type | Contract | Description |
+| :-- | :-- | :-- | :-- |
+| `ClientToken` | string | required | Token identifying the client application. |
+| `AccessToken` | string | required | Access token of the client application. |
+| `Client` | string | required | Name and version of the client application. |
+| `AvailabilityBlockIds` | array of string | required, max 100 items | Unique identifiers of the `Availability blocks` whose revenue is requested. |
+
+### Response
+
+```javascript
+{
+  "AvailabilityBlockRevenues": [
+    {
+      "AvailabilityBlockId": "5ee074b1-6c86-48e8-915f-c7aa4702086f",
+      "EnterpriseId": "3fa85f64-5717-4562-b3fc-2c963f66afa6",
+      "ForecastedRevenue": {
+        "WithoutProducts": {
+          "Currency": "USD",
+          "Value": 1200
+        },
+        "ProductsOnly": {
+          "Currency": "USD",
+          "Value": 150
+        },
+        "Total": {
+          "Currency": "USD",
+          "Value": 1350
+        }
+      },
+      "ActualisedRevenue": {
+        "WithoutProducts": {
+          "Currency": "USD",
+          "Value": 800
+        },
+        "ProductsOnly": {
+          "Currency": "USD",
+          "Value": 100
+        },
+        "Total": {
+          "Currency": "USD",
+          "Value": 900
+        }
+      },
+      "ReleasedRevenue": {
+        "WithoutProducts": {
+          "Currency": "USD",
+          "Value": 400
+        },
+        "ProductsOnly": {
+          "Currency": "USD",
+          "Value": 50
+        },
+        "Total": {
+          "Currency": "USD",
+          "Value": 450
+        }
+      }
+    }
+  ]
+}
+```
+
+| Property | Type | Contract | Description |
+| :-- | :-- | :-- | :-- |
+| `AvailabilityBlockRevenues` | array of [Availability block revenue](availabilityblocks.md#availability-block-revenue) | required, max 100 items | The revenue of the requested `Availability blocks`. |
+
+#### Availability block revenue
+
+| Property | Type | Contract | Description |
+| :-- | :-- | :-- | :-- |
+| `AvailabilityBlockId` | string | required | Unique identifier of the `Availability block` the revenue belongs to. |
+| `EnterpriseId` | string | required | Unique identifier of the `Enterprise` the `Availability block` belongs to. Amounts of this entry are net and in the default currency of that enterprise, so a portfolio request spanning several enterprises can return several currencies in one response. |
+| `ForecastedRevenue` | [Availability block revenue breakdown](availabilityblocks.md#availability-block-revenue-breakdown) | optional | Revenue the block is expected to produce if every blocked unit is picked up at the block's rate. `null` unless the block is in the `Confirmed` state – the forecast does not apply to a block that is not confirmed. |
+| `ActualisedRevenue` | [Availability block revenue breakdown](availabilityblocks.md#availability-block-revenue-breakdown) | required | Revenue already posted on the `Reservations` picked up from the block. |
+| `ReleasedRevenue` | [Availability block revenue breakdown](availabilityblocks.md#availability-block-revenue-breakdown) | optional | Revenue of the units that were released from the block, priced at the block's rate; zero while nothing has been released. `null` unless the block is in the `Confirmed` state, matching `ForecastedRevenue`. |
+
+#### Availability block revenue breakdown
+
+| Property | Type | Contract | Description |
+| :-- | :-- | :-- | :-- |
+| `WithoutProducts` | [Currency value (ver 2023-02-02)](_objects.md#currency-value-ver-2023-02-02) | required | Net accommodation revenue, excluding any additional `Products`. |
+| `ProductsOnly` | [Currency value (ver 2023-02-02)](_objects.md#currency-value-ver-2023-02-02) | required | Net revenue of the additional `Products`, excluding accommodation. |
+| `Total` | [Currency value (ver 2023-02-02)](_objects.md#currency-value-ver-2023-02-02) | required | Net total revenue, the sum of `WithoutProducts` and `ProductsOnly`. |
+
 ## Availability block allocation
 
 > ### Restricted!

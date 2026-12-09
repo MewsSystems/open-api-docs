@@ -2914,6 +2914,18 @@ types:
     file: ../guidelines/pagination.md
     anchor: limitation
     titleOverride: Limitation
+  availabilityblockrevenueresult:
+    file: availabilityblocks.md
+    anchor: availabilityblockrevenueresult
+  availabilityblockrevenue:
+    file: availabilityblocks.md
+    anchor: availability-block-revenue
+  availabilityblockrevenuebreakdown:
+    file: availabilityblocks.md
+    anchor: availability-block-revenue-breakdown
+  availabilityblockrevenueparameters:
+    file: availabilityblocks.md
+    anchor: availabilityblockrevenueparameters
   proformaresult:
     file: proformas.md
     anchor: proformaresult

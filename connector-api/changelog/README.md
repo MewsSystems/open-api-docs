@@ -3,6 +3,14 @@
 {% updates format="full" %}
 {% update date="2026-12-09" %}
 
+## Availability block revenue
+
+- [Get availability block revenue](../operations/availabilityblocks.md#get-availability-block-revenue) (restricted operation):
+  - New operation to get the net forecasted, actualised and released revenue of availability blocks (beta).
+
+{% endupdate %}
+{% update date="2026-12-09" %}
+
 ## Proformas
 
 - [Get all proformas](../operations/proformas.md#get-all-proformas) (restricted operation):
