@@ -2926,3 +2926,12 @@ types:
   availabilityblockrevenueparameters:
     file: availabilityblocks.md
     anchor: availabilityblockrevenueparameters
+  proformaresult:
+    file: proformas.md
+    anchor: proformaresult
+  proforma:
+    file: proformas.md
+    anchor: proforma
+  proformafilterparameters:
+    file: proformas.md
+    anchor: proformafilterparameters
