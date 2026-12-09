@@ -2914,3 +2914,12 @@ types:
     file: ../guidelines/pagination.md
     anchor: limitation
     titleOverride: Limitation
+  proformaresult:
+    file: proformas.md
+    anchor: proformaresult
+  proforma:
+    file: proformas.md
+    anchor: proforma
+  proformafilterparameters:
+    file: proformas.md
+    anchor: proformafilterparameters

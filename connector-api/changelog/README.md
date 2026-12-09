@@ -1,6 +1,15 @@
 # Changelog
 
 {% updates format="full" %}
+{% update date="2026-12-09" %}
+
+## Proformas
+
+- [Get all proformas](../operations/proformas.md#get-all-proformas) (restricted operation):
+  - New operation to retrieve proformas – preliminary invoices issued to an account for a bill before the bill is closed. Filter by enterprise, proforma, bill or account. Supports [Portfolio Access Tokens](../concepts/multi-property.md).
+  - Returns only proformas issued while Mews had the feature enabled for the enterprise. Proformas issued before that, and at enterprises where it was never enabled, are not returned.
+
+{% endupdate %}
 {% update date="2026-12-02" %}
 
 ## Opaque cursor in source assignments
