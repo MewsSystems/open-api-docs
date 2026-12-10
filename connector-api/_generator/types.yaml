@@ -2935,3 +2935,6 @@ types:
   proformafilterparameters:
     file: proformas.md
     anchor: proformafilterparameters
+  dependentratecalculationenum:
+    file: configuration.md
+    anchor: dependent-rate-calculation
