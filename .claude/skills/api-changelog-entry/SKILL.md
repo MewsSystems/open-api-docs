@@ -45,11 +45,10 @@ Draft the entry and apply edits to `<api>/changelog/README.md` unless the user a
 
 1. Build the change input from git.
 
-- Run the detect script from the repository root, exactly as written, with the API folder:
+- Run the detect script from the repository root. Replace `<api>` with the API folder, `connector-api` or `channel-manager-api`:
 
   ```bash
-  node .claude/skills/api-changelog-entry/scripts/detect-changed-api-files.mjs --api connector-api
-  node .claude/skills/api-changelog-entry/scripts/detect-changed-api-files.mjs --api channel-manager-api
+  node .claude/skills/api-changelog-entry/scripts/detect-changed-api-files.mjs --api <api>
   ```
 
   It outputs a unified diff of all changed files in the API folder (excluding `_generator/`).

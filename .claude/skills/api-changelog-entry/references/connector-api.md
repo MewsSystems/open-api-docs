@@ -12,7 +12,7 @@
 The generator in `connector-api/_generator/` writes the operation pages from the OpenAPI specification. The detect script excludes `_generator/`.
 
 - A full regeneration diff can exceed the output limit, and a truncated diff looks exactly like a complete one. When many files changed, list them with `--no-diff`, then request each one with `--path`. Do not ask for the whole diff at once.
-- The generator writes one page per OpenAPI tag. A new tag in the specification produces a new, untracked operations page. Run `git add -A -- connector-api/` before you run the detect script.
+- The generator writes one page per OpenAPI tag. A new tag in the specification produces a new, untracked operations page. When the working tree can contain new, untracked files, run `git add -A -- connector-api/` before you run the detect script. In the regeneration workflow, the changes are already staged.
 - Two to four update blocks per regeneration is typical.
 
 ## Operation links

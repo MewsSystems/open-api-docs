@@ -95,9 +95,11 @@ for (let i = 0; i < argv.length; i += 1) {
     process.exit(0);
   } else if (arg === '--api') {
     if (i + 1 >= argv.length) fail('--api requires a value');
+    if (api !== '') fail('--api can be given only once');
     i += 1;
     api = argv[i];
   } else if (arg.startsWith('--api=')) {
+    if (api !== '') fail('--api can be given only once');
     api = arg.slice('--api='.length);
   } else if (arg === '--no-diff') {
     noDiff = true;

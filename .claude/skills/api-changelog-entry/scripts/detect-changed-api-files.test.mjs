@@ -260,6 +260,9 @@ test('a missing or unknown --api is rejected', () => {
   assert.match(runExpectingFailure(dir, ['--api'], null), /--api requires a value/);
   // Any other folder, .github included, is outside the fixed list.
   assert.match(runExpectingFailure(dir, ['--no-diff'], '.github'), /--api must be connector-api or channel-manager-api: \.github/);
+  // A second --api must not override the first, because the workflow allowlist matches only a prefix.
+  assert.match(runExpectingFailure(dir, ['--api', 'channel-manager-api'], 'connector-api'), /--api can be given only once/);
+  assert.match(runExpectingFailure(dir, ['--api=channel-manager-api'], 'connector-api'), /--api can be given only once/);
 });
 
 test('a missing --path value, unknown options and a second base ref are all rejected', () => {
