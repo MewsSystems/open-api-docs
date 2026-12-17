@@ -7,7 +7,7 @@
 
 - [Update rate price](../operations/rates.md#update-rate-price), [Set restrictions](../operations/restrictions.md#set-restrictions), [Clear restrictions](../operations/restrictions.md#clear-restrictions):
   - The responses contain the `RateLimit-Policy` and `RateLimit` headers of the new [inventory write limit](../guidelines/inventory-write-limit.md).
-  - **Breaking:** A request that is over the inventory write limit gets [429 Too Many Requests](../guidelines/responses.md#429-too-many-requests) from 15 February 2027 in the [demo environment](../guidelines/environments.md#demo-environments) and from 15 March 2027 in the [production environment](../guidelines/environments.md#production-environment). Until these dates, the operations do not reject such requests.
+  - **Breaking:** A request that is over the inventory write limit gets [429 Too Many Requests](../guidelines/responses.md#429-too-many-requests) from 1 February 2027 in the [demo environment](../guidelines/environments.md#demo-environments) and from 15 March 2027 in the [production environment](../guidelines/environments.md#production-environment). Until these dates, the operations do not reject such requests.
 - [Inventory write limit](../guidelines/inventory-write-limit.md):
   - New guideline page that describes the limit, the response headers and the `429` response.
 - [Migration guide: Inventory write limit](../deprecations/migration-guide-inventory-write-limit.md):

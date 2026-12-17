@@ -2,10 +2,12 @@
 
 This guide helps API partners prepare for the [inventory write limit] on [Update rate price], [Set restrictions] and [Clear restrictions].
 
+Each write of a price or restriction creates updates that Mews sends to the channels connected to the enterprise. When an integration writes the same rate and resource category many times in a short period, these updates delay the distribution of changes for all integrations at the enterprise. The inventory write limit stops such repeated writes. Most integrations stay under the limit. Integrations that send one request per date can stay under it when they send the dates in one request.
+
 ## Key points
 
 - **The limit counts writes per rate and resource category pair.** Each integration and enterprise can write to a pair 200 times per hour. For the full rules, see [Inventory write limit].
-- **Enforcement starts on 15 February 2027 in the demo environment and on 15 March 2027 in the production environment.** After these dates, a request that is over the limit gets a `429 Too Many Requests` response.
+- **Enforcement starts on 1 February 2027 in the demo environment and on 15 March 2027 in the production environment.** After these dates, a request that is over the limit gets a `429 Too Many Requests` response.
 - **The response headers are available from 6 January 2027.** Use them to find out if your integration goes over the limit before enforcement starts.
 
 ## Timeline
@@ -13,7 +15,7 @@ This guide helps API partners prepare for the [inventory write limit] on [Update
 | Date | Environment | Change |
 | :-- | :-- | :-- |
 | 6 January 2027 | Demo and production | The operations return the `RateLimit-Policy` and `RateLimit` headers. No request is rejected. |
-| 15 February 2027 | Demo | The operations reject requests over the limit with `429 Too Many Requests`. |
+| 1 February 2027 | Demo | The operations reject requests over the limit with `429 Too Many Requests`. |
 | 15 March 2027 | Production | The operations reject requests over the limit with `429 Too Many Requests`. |
 
 ## Before enforcement
@@ -55,7 +57,7 @@ When a request gets a `429` response with `Details.Policy` set to `inventory-wri
 
 ### Test in the demo environment
 
-From 15 February 2027, the [demo environment](../guidelines/environments.md#demo-environments) rejects requests over the limit. Test your handling of the `429` response there before enforcement starts in the production environment.
+From 1 February 2027, the [demo environment](../guidelines/environments.md#demo-environments) rejects requests over the limit. Test your handling of the `429` response there before enforcement starts in the production environment.
 
 {% endstep %}
 {% endstepper %}

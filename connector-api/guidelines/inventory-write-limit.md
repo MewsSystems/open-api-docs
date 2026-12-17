@@ -8,7 +8,7 @@ The [demo environment](environments.md#demo-environments) enforces the same limi
 
 ## Enforcement dates
 
-Enforcement starts on 15 February 2027 in the demo environment and on 15 March 2027 in the production environment. Until then, the operations return the response headers, but they do not reject a request that is over the limit. See [Migration guide: Inventory write limit](../deprecations/migration-guide-inventory-write-limit.md).
+Enforcement starts on 1 February 2027 in the demo environment and on 15 March 2027 in the production environment. Until then, the operations return the response headers, but they do not reject a request that is over the limit. See [Migration guide: Inventory write limit](../deprecations/migration-guide-inventory-write-limit.md).
 
 {% endhint %}
 
