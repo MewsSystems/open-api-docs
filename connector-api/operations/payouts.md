@@ -21,6 +21,9 @@ Returns payouts for reconciling bank deposits against Mews. Constituent transact
     "StartUtc": "2023-08-01T00:00:00Z",
     "EndUtc": "2023-08-31T00:00:00Z"
   },
+  "States": [
+    "Paid"
+  ],
   "EnterpriseIds": [
     "3fa85f64-5717-4562-b3fc-2c963f66afa6",
     "4d0201db-36f5-428b-8d11-4f0a65e960cc"
@@ -40,6 +43,7 @@ Returns payouts for reconciling bank deposits against Mews. Constituent transact
 | `PayoutIds` | array of string | optional, max 100 items | Unique identifiers of the requested payouts. |
 | `PayoutDateUtc` | [Time interval](_objects.md#time-interval) | optional, max length 3 months | Interval in which the payout was executed. |
 | `PaymentProviders` | array of [Payment provider](payouts.md#payment-provider) | optional | Payment service providers to filter payouts by. |
+| `States` | array of [Payout state](payouts.md#payout-state) | optional | Payout states to filter payouts by. |
 | `Limitation` | [Limitation](../guidelines/pagination.md#limitation) | required | Limitation on the quantity of data returned and optional Cursor for the starting point of data. |
 
 ### Response
@@ -84,7 +88,7 @@ Returns payouts for reconciling bank deposits against Mews. Constituent transact
 #### Payout state
 
 * `Pending` - The payout has been initiated but is not yet confirmed as paid.
-* `Paid` - The payout has been paid out to the destination bank account.
+* `Paid` - The payout has been paid out to the destination bank account. It can still change to `Failed` if the bank returns the funds.
 * `Failed` - The payout failed and the funds were not paid out.
 
 #### Payment provider

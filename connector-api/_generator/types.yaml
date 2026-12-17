@@ -2935,3 +2935,18 @@ types:
   proformafilterparameters:
     file: proformas.md
     anchor: proformafilterparameters
+  billgermanxrechnungfiscalinformation:
+    file: bills.md
+    anchor: bill-german-xrechnung-fiscal-information
+  billfiscalinformationdiscriminatorenum:
+    file: bills.md
+    anchor: bill-fiscal-information-discriminator
+  billgermanxrechnungtypeenum:
+    file: bills.md
+    anchor: bill-german-xrechnung-type
+  billfiscalinformation:
+    file: bills.md
+    anchor: bill-fiscal-information
+  dependentratecalculationenum:
+    file: configuration.md
+    anchor: dependent-rate-calculation

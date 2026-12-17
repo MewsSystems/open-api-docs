@@ -114,6 +114,10 @@ Extent of data to be returned. E.g. it is possible to specify that together with
       "UpdatedUtc": "2017-01-31T10:58:06Z",
       "PurchaseOrderNumber": "XX-123",
       "Notes": "",
+      "FiscalInformation": {
+        "Discriminator": "GermanXRechnung",
+        "Type": "B2B"
+      },
       "Options": {
         "DisplayCustomer": true,
         "DisplayTaxation": true,
@@ -430,6 +434,10 @@ Has same structure as [Array of strings update value](_objects.md#array-of-strin
       "UpdatedUtc": "2017-01-31T10:58:06Z",
       "PurchaseOrderNumber": "XX-123",
       "Notes": "",
+      "FiscalInformation": {
+        "Discriminator": "GermanXRechnung",
+        "Type": "B2B"
+      },
       "Options": {
         "DisplayCustomer": true,
         "DisplayTaxation": true,
@@ -544,6 +552,7 @@ Has same structure as [Array of strings update value](_objects.md#array-of-strin
 | `UpdatedUtc` | string | required | Date and time when the bill was last updated, in UTC timezone in ISO 8601 format. |
 | `PurchaseOrderNumber` | string | optional | Unique number of the purchase order from the buyer. |
 | `Notes` | string | optional | Additional notes. |
+| `FiscalInformation` | [Bill German XRechnung fiscal information](bills.md#bill-german-xrechnung-fiscal-information) | optional | Fiscal information of the bill, or `null` if the bill has none. |
 | `Options` | [Bill options](bills.md#bill-options) | optional | Options of the bill. |
 | `OwnerData` | [Bill owner data](bills.md#bill-owner-data) | optional | Additional information about owner of the bill. Can be a `Customer` or `Company`. Persisted at the time of closing of the bill. |
 | `AssociatedAccountData` | array of [Associated account bill data](bills.md#associated-account-bill-data) | optional | Additional information about the associated account of the bill. Can be a `Customer` or `Company`. Persisted at the time of closing of the bill. Currently only one account can be associated with a bill, but this may be extended in future. |
@@ -569,6 +578,29 @@ Has same structure as [Array of strings update value](_objects.md#array-of-strin
 
 * `Receipt` - Default; the bill has been paid in full; only applicable after the bill is closed.
 * `Invoice` - Bill has not been paid in full but an invoice has been issued to request payment.
+
+#### Bill German XRechnung fiscal information
+Fiscal information of a bill issued with German XRechnung. It depends on the XRechnung integration of the property, so it can become `null` without a change of the bill's `UpdatedUtc` when the property disables that integration.
+
+| Property | Type | Contract | Description |
+| :-- | :-- | :-- | :-- |
+| `Discriminator` | [Bill fiscal information discriminator](bills.md#bill-fiscal-information-discriminator) | required | Determines the type of the fiscal information and the properties it contains. |
+| `Type` | [Bill German XRechnung type](bills.md#bill-german-xrechnung-type) | required | Type of the XRechnung, given by the buyer. |
+
+#### Bill fiscal information discriminator
+
+* `GermanXRechnung` - The fiscal information is a `Bill German XRechnung fiscal information`.
+
+#### Bill German XRechnung type
+
+* `B2B` - The buyer is a business.
+* `B2G` - The buyer is a government entity.
+
+#### Bill fiscal information
+
+| Property | Type | Contract | Description |
+| :-- | :-- | :-- | :-- |
+| `Discriminator` | [Bill fiscal information discriminator](bills.md#bill-fiscal-information-discriminator) | required | Determines the type of the fiscal information and the properties it contains. |
 
 #### Bill options
 Options of the bill.
@@ -666,9 +698,6 @@ Additional information about the enterprise issuing the bill, including bank acc
 
 ## Reissue bill
 
-> ### Restricted!
-> This operation is currently in beta-test and as such it is subject to change.
-
 Reissues a closed bill or issued invoice. The operation credits the original document with a credit note and carries its items over to a new open bill, which can then be corrected and closed again. A bill can be reissued only once, and the operation rejects payment confirmations, split audit bills, corrective documents other than previously reissued bills, bills with rebated items and – at enterprises that track receivables – paid invoices. Note this operation supports [Portfolio Access Tokens](../concepts/multi-property.md).
 
 ### Request
@@ -725,6 +754,7 @@ Reissues a closed bill or issued invoice. The operation credits the original doc
     "UpdatedUtc": "2017-02-03T09:12:44Z",
     "PurchaseOrderNumber": null,
     "Notes": null,
+    "FiscalInformation": null,
     "Options": null,
     "Revenue": [],
     "Payments": [],
@@ -820,6 +850,7 @@ Reissues a closed bill or issued invoice. The operation credits the original doc
     "UpdatedUtc": "2017-02-03T09:12:44Z",
     "PurchaseOrderNumber": null,
     "Notes": null,
+    "FiscalInformation": null,
     "Options": null,
     "Revenue": [],
     "Payments": [],

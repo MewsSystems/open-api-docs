@@ -56,7 +56,11 @@ Returns proformas. A proforma is a preliminary invoice issued to an account for 
         "Currency": "EUR",
         "Value": 250
       },
-      "CreatedUtc": "2026-11-02T10:15:00Z"
+      "CreatedUtc": "2026-11-02T10:15:00Z",
+      "IsSent": true,
+      "DueUtc": "2026-11-16T23:00:00Z",
+      "VariableSymbol": "2026110042",
+      "PurchaseOrderNumber": "PO-7781"
     }
   ],
   "Cursor": "5b0a7f3e-2c4d-4e1a-9f6b-3d8c1a2e7b90"
@@ -79,3 +83,7 @@ Returns proformas. A proforma is a preliminary invoice issued to an account for 
 | `Number` | string | required | Number of the proforma, taken from a proforma `Counter` of the enterprise when the proforma is issued. Not guaranteed to be unique within the enterprise. |
 | `Amount` | [Currency value (ver 2023-02-02)](_objects.md#currency-value-ver-2023-02-02) | required | Amount the proforma asks the account to pay, including tax (gross): the items on the `Bill` less the payments already made. Negative when the proforma is a refund to the account. |
 | `CreatedUtc` | string | required | Date and time of the proforma creation in UTC timezone in ISO 8601 format. |
+| `IsSent` | boolean | required | Whether the proforma has been sent by email from Mews. Proformas printed or downloaded are not marked as sent. |
+| `DueUtc` | string | optional | Due date and time of the proforma in UTC timezone in ISO 8601 format. |
+| `VariableSymbol` | string | optional | Variable symbol of the proforma. |
+| `PurchaseOrderNumber` | string | optional | Number of the purchase order from the buyer. |

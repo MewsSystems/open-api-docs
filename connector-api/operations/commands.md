@@ -113,6 +113,7 @@ Filter commands by the unique identifiers of `Device` and states, with optional 
         "LastReminderDateUtc": null,
         "PurchaseOrderNumber": "PO-2025-001",
         "Notes": "Hotel accommodation services",
+        "FiscalInformation": null,
         "Options": null,
         "Owner": null,
         "AssociatedAccountsData": null,
@@ -174,6 +175,7 @@ Filter commands by the unique identifiers of `Device` and states, with optional 
         "LastReminderDateUtc": null,
         "PurchaseOrderNumber": null,
         "Notes": "Restaurant services - Table 15",
+        "FiscalInformation": null,
         "Options": null,
         "Owner": null,
         "AssociatedAccountsData": null,
@@ -249,6 +251,7 @@ Filter commands by the unique identifiers of `Device` and states, with optional 
 | `LastReminderDateUtc` | string | optional | Date and time when an email reminder to pay an invoice was last sent, in UTC timezone in ISO 8601 format. |
 | `PurchaseOrderNumber` | string | optional | Unique number of the purchase order from the buyer. |
 | `Notes` | string | optional | Additional notes. |
+| `FiscalInformation` | [Bill German XRechnung fiscal information](bills.md#bill-german-xrechnung-fiscal-information) | optional | Fiscal information of the bill, or `null` if the bill has none. |
 | `Options` | [Bill options](bills.md#bill-options) | optional | Options of the bill. |
 | `Owner` | [Associated account bill data](bills.md#associated-account-bill-data) | optional | Additional information about owner of the bill. Can be a `Customer` or `Company`. Persisted at the time of closing of the bill. |
 | `AssociatedAccountsData` | array of [Associated account bill data](bills.md#associated-account-bill-data) | optional | Additional information about the associated account of the bill. Can be a `Customer` or `Company`. Persisted at the time of closing of the bill. Currently only one account can be associated with a bill, but this may be extended in future. |
