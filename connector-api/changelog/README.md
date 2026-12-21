@@ -1,6 +1,36 @@
 # Changelog
 
 {% updates format="full" %}
+{% update date="2026-12-21" %}
+
+## December 2026 changes
+
+- [Get all bills](../operations/bills.md#get-all-bills):
+- [Add bill](../operations/bills.md#add-bill):
+- [Update bills](../operations/bills.md#update-bills) (restricted operation):
+- [Close bill](../operations/bills.md#close-bill):
+- [Reissue bill](../operations/bills.md#reissue-bill):
+- [Get all commands by ids](../operations/commands.md#get-all-commands-by-ids):
+- [Get all fiscal machine commands](../operations/commands.md#get-all-fiscal-machine-commands) (restricted operation):
+  - Extended [Bill](../operations/bills.md#bill) and [Bill (ver 2025-06-23)](../operations/commands.md#bill-ver-2025-06-23) response objects respectively with optional `FiscalInformation` property ([Bill German XRechnung fiscal information](../operations/bills.md#bill-german-xrechnung-fiscal-information)).
+- [Reissue bill](../operations/bills.md#reissue-bill):
+  - The operation is no longer restricted or in beta.
+- [Get all order items](../operations/orderitems.md#get-all-order-items):
+  - Extended [Order item](../operations/orderitems.md#order-item) response object with optional `SplitOrderItemId` property.
+  - Extended [Order item options](../operations/orderitems.md#order-item-options) with required `IncludedInRatePrice` property.
+  - Extended [Tax exemption reason type](../operations/orderitems.md#tax-exemption-reason-type) with French `FR_267_II_2` value.
+- [Get all rules](../operations/rules.md#get-all-rules):
+  - Extended [Rule action product data](../operations/rules.md#rule-action-product-data) with required `IsIncludedInRatePrice` property.
+- [Get all services](../operations/services.md#get-all-services):
+- [Get configuration](../operations/configuration.md#get-configuration):
+  - Extended [Bookable service data](../operations/services.md#bookable-service-data) with required `DependentRateCalculation` property ([Dependent rate calculation](../operations/configuration.md#dependent-rate-calculation) enum).
+- [Get all proformas](../operations/proformas.md#get-all-proformas) (restricted operation):
+  - Extended [Proforma](../operations/proformas.md#proforma) response object with required `IsSent` property and optional `DueUtc`, `VariableSymbol` and `PurchaseOrderNumber` properties.
+- [Get all payouts](../operations/payouts.md#get-all-payouts) (restricted operation):
+  - Extended the request with optional `States` filter parameter.
+  - Clarified that a payout in the `Paid` [Payout state](../operations/payouts.md#payout-state) can still change to `Failed`. Documentation-only, no change to API.
+
+{% endupdate %}
 {% update date="2026-12-09" %}
 
 ## Availability block revenue
