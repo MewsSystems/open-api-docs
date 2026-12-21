@@ -7,11 +7,11 @@
 
 - [Get all bills](../operations/bills.md#get-all-bills):
 - [Add bill](../operations/bills.md#add-bill):
-- [Update bills](../operations/bills.md#update-bills):
+- [Update bills](../operations/bills.md#update-bills) (restricted operation):
 - [Close bill](../operations/bills.md#close-bill):
 - [Reissue bill](../operations/bills.md#reissue-bill):
 - [Get all commands by ids](../operations/commands.md#get-all-commands-by-ids):
-- [Get all fiscal machine commands](../operations/commands.md#get-all-fiscal-machine-commands):
+- [Get all fiscal machine commands](../operations/commands.md#get-all-fiscal-machine-commands) (restricted operation):
   - Extended [Bill](../operations/bills.md#bill) and [Bill (ver 2025-06-23)](../operations/commands.md#bill-ver-2025-06-23) response objects respectively with optional `FiscalInformation` property ([Bill German XRechnung fiscal information](../operations/bills.md#bill-german-xrechnung-fiscal-information)).
 - [Reissue bill](../operations/bills.md#reissue-bill):
   - The operation is no longer restricted or in beta.
@@ -23,7 +23,7 @@
   - Extended [Rule action product data](../operations/rules.md#rule-action-product-data) with required `IsIncludedInRatePrice` property.
 - [Get all services](../operations/services.md#get-all-services):
 - [Get configuration](../operations/configuration.md#get-configuration):
-  - Extended [Service options](../operations/services.md#service-options) with required `DependentRateCalculation` property ([Dependent rate calculation](../operations/configuration.md#dependent-rate-calculation) enum).
+  - Extended [Bookable service data](../operations/services.md#bookable-service-data) with required `DependentRateCalculation` property ([Dependent rate calculation](../operations/configuration.md#dependent-rate-calculation) enum).
 - [Get all proformas](../operations/proformas.md#get-all-proformas) (restricted operation):
   - Extended [Proforma](../operations/proformas.md#proforma) response object with required `IsSent` property and optional `DueUtc`, `VariableSymbol` and `PurchaseOrderNumber` properties.
 - [Get all payouts](../operations/payouts.md#get-all-payouts) (restricted operation):
